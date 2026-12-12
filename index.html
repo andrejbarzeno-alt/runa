@@ -1,308 +1,262 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="ru" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Runa — компаньон для Dota 2</title>
-<meta name="claude:search" content="Лендинг десктоп-приложения Runa — компаньона для Dota 2 для Windows. Тёмная страница в стиле liquid glass: стеклянные панели с преломлением, плавающие светящиеся пятна, анимированный логотип-руна, появление блоков при прокрутке и наклон скриншота за курсором. Похоже на страницу продукта Apple или игрового оверлея.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Runa: помощник для игроков Dota 2 на Windows</title>
+<meta name="description" content="Бесплатное приложение рядом с игрой: пики на драфте по матчапам OpenDota, сборки Dota2ProTracker в магазине и таймеры Рошана, рун и лотосов.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Runa: помощник для игроков Dota 2 на Windows">
+<meta property="og:description" content="Пики на драфте, сборки D2PT в магазине и таймеры матча. Бесплатно для Windows 10 и 11.">
+<meta property="og:image" content="https://andrejbarzeno-alt.github.io/runa/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://andrejbarzeno-alt.github.io/runa/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
 <style>
-:root{color-scheme:dark;--bg:#020605;--ink:#effff9;--mute:#9cc2b5;--acc:#5ef2c2;--acc2:#3fb8ff;--glass:rgba(255,255,255,.06);--edge:rgba(255,255,255,.16);--hi:rgba(255,255,255,.35)}
-:root[data-theme=light]{color-scheme:light;--bg:#eaf7f2;--ink:#05231a;--mute:#3c6457;--acc:#08a073;--acc2:#1a7fd0;--glass:rgba(255,255,255,.45);--edge:rgba(255,255,255,.7);--hi:rgba(255,255,255,.95)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.blob{position:absolute;width:52vmax;height:52vmax;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen;animation:drift 26s ease-in-out infinite alternate}
-.b1{background:radial-gradient(circle,#1ee6a8 0,transparent 62%);left:-14vmax;top:-18vmax}
-.b2{background:radial-gradient(circle,#1b8cff 0,transparent 62%);right:-18vmax;top:12vh;animation-duration:32s;animation-delay:-8s}
-.b3{background:radial-gradient(circle,#7a5cff 0,transparent 62%);left:20vw;bottom:-30vmax;opacity:.35;animation-duration:38s;animation-delay:-16s}
-:root[data-theme=light] .blob{mix-blend-mode:multiply;opacity:.3}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,6vh) scale(1.15)}100%{transform:translate(-6vw,10vh) scale(.92)}}
-.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(94,242,194,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(94,242,194,.06) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0,#000 0,transparent 70%)}
-.spot{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(94,242,194,.12),transparent 60%);transform:translate(-50%,-50%);pointer-events:none;z-index:-1;left:var(--mx,50%);top:var(--my,30%);transition:left .25s ease-out,top .25s ease-out}
-.glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 40%,rgba(255,255,255,.05));background-color:var(--glass);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 24px rgba(255,255,255,.04),0 20px 60px rgba(0,0,0,.35);isolation:isolate}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.55),transparent 30%,transparent 70%,rgba(94,242,194,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(400px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.14),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:-1}
-.glass:hover::after{opacity:1}
-@supports (backdrop-filter:url(#lg)){.lens{backdrop-filter:url(#lg) blur(16px) saturate(180%)}}
-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9;width:min(1200px,calc(100% - 24px));border-radius:22px}
-nav .in{display:flex;align-items:center;gap:22px;height:62px;padding:0 10px 0 16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
-.mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--acc);background:radial-gradient(circle at 30% 20%,rgba(94,242,194,.35),rgba(0,0,0,.6));box-shadow:0 0 22px rgba(94,242,194,.35),inset 0 1px 0 rgba(255,255,255,.3)}
-.mark path{stroke-dasharray:120;stroke-dashoffset:120;animation:draw 1.6s .2s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-nav .links{display:flex;gap:6px;margin-left:auto}
-nav .links a{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:12px;transition:background .25s,color .25s}
-nav .links a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
-.btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.btn:hover{transform:translateY(-2px) scale(1.02)}
-.btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.btn.pri{color:#02150e;background:linear-gradient(180deg,#8dfbd8,#3ee0ac);border:0;box-shadow:0 10px 34px rgba(94,242,194,.38),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 6px rgba(0,80,55,.35)}
-.btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s 1.5s ease-in-out infinite}
-@keyframes shine{0%,60%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
-.btn.ghost{color:var(--ink)}
-header{min-height:100vh;display:flex;align-items:center;padding:120px 0 70px}
-.hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.2fr);gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:14px;color:var(--mute);margin-bottom:22px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(94,242,194,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(94,242,194,0)}100%{box-shadow:0 0 0 0 rgba(94,242,194,0)}}
-h1{font-size:clamp(38px,5.6vw,60px);line-height:1.04;margin:0 0 20px;font-weight:800;letter-spacing:-.03em}
-h1 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);filter:blur(8px);animation:wordin .9s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes wordin{to{opacity:1;transform:none;filter:none}}
-.grad{background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-h1 .grad.w{animation:wordin .9s cubic-bezier(.2,.8,.2,1) forwards,flow 6s linear infinite}
-@keyframes flow{to{background-position:-200% 0}}
-.lead{font-size:18px;color:var(--mute);max-width:34em;margin:0 0 30px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.note{font-size:14px;color:var(--mute);margin-top:18px}
-.stage{position:relative;perspective:1400px}
-.frame{border-radius:26px;padding:10px;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-10deg));transition:transform .6s cubic-bezier(.2,.8,.2,1);animation:floaty 7s ease-in-out infinite}
-@keyframes floaty{50%{translate:0 -12px}}
-.frame img{display:block;width:100%;height:auto;border-radius:18px}
-.frame .sheen{position:absolute;inset:10px;border-radius:18px;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 60%);background-size:250% 100%;animation:sheen 7s ease-in-out infinite;pointer-events:none}
-@keyframes sheen{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
-.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;font-size:14px;white-space:nowrap;animation:bob 6s ease-in-out infinite}
-.chip b{color:var(--acc)}
-.c1{left:-26px;top:14%;animation-delay:-1s}
-.c2{right:-18px;bottom:16%;animation-delay:-3s}
-.c3{left:12%;bottom:-22px;animation-delay:-4.5s}
-@keyframes bob{50%{transform:translateY(-10px)}}
-.orbit{position:absolute;inset:-12% -8%;border-radius:50%;border:1px dashed rgba(94,242,194,.18);animation:spin 60s linear infinite;pointer-events:none}
-.orbit::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 16px var(--acc)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.marquee{overflow:hidden;padding:18px 0;border-block:1px solid rgba(255,255,255,.07);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.track{display:flex;gap:44px;width:max-content;animation:mq 34s linear infinite}
-.track span{display:flex;align-items:center;gap:12px;color:var(--mute);font-weight:600;font-size:17px}
-.track span::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--acc);box-shadow:0 0 10px var(--acc)}
-@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:96px 0}
-h2{font-size:clamp(30px,3.8vw,46px);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
-.sub{color:var(--mute);max-width:44em;margin:0 0 40px;font-size:17px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.card{border-radius:24px;padding:26px}
-.card h3{margin:18px 0 8px;font-size:20px}
-.card p{margin:0;color:var(--mute);font-size:15.5px}
-.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:var(--acc);background:radial-gradient(circle at 30% 20%,rgba(94,242,194,.28),rgba(94,242,194,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 24px rgba(94,242,194,.15)}
-.ic svg path{stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1) .3s}
-.in .ic svg path{stroke-dashoffset:0}
-.scan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.bar{border-radius:24px;padding:22px}
-.slots{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;position:relative}
-.slot{aspect-ratio:16/10;border-radius:8px;background:linear-gradient(160deg,var(--c1),var(--c2));opacity:.3;transition:opacity .4s,box-shadow .4s}
-.slot.gap{background:none;opacity:1;display:grid;place-items:center;font-size:12px;color:var(--mute)}
-.slot.hit{opacity:1;box-shadow:0 0 0 2px var(--acc),0 0 18px rgba(94,242,194,.5)}
-.beam{position:absolute;top:-6px;bottom:-6px;width:3px;border-radius:3px;background:var(--acc);box-shadow:0 0 18px 4px rgba(94,242,194,.6);left:0;z-index:1;animation:beam 5.04s linear infinite}
-@keyframes beam{0%{left:0}83%{left:calc(100% - 3px)}100%{left:calc(100% - 3px);opacity:0}}
-.log{margin-top:18px;display:grid;gap:8px;font-size:14px;min-height:118px}
-.log div{display:flex;justify-content:space-between;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05);animation:wordin .5s ease-out}
-.log b{color:var(--acc);font-variant-numeric:tabular-nums}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
-.stat{border-radius:18px;padding:18px}
-.stat b{display:block;font-size:34px;line-height:1;letter-spacing:-.02em;color:var(--acc);margin-bottom:6px}
-.stat span{color:var(--mute);font-size:14px}
-.safe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:start}
-.list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.list li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px}
-.list li b{display:block}
-.list li span{color:var(--mute);font-size:15px}
-.ok{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#02130d;display:grid;place-items:center;font-size:13px;font-weight:800;box-shadow:0 0 14px rgba(94,242,194,.5)}
-.no{background:transparent;border:1.5px solid #ff7a7a;color:#ff7a7a;box-shadow:none}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;counter-reset:s}
-.step{counter-increment:s;padding:24px;border-radius:22px}
-.step::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,#8dfbd8,#3ee0ac);color:#02130d;font-weight:800;margin-bottom:14px;box-shadow:0 0 20px rgba(94,242,194,.4)}
-.step b{display:block;margin-bottom:4px}
-.step span{color:var(--mute);font-size:15px}
-details{border-radius:18px;padding:18px 20px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1;transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mute);margin:10px 0 0}
-.final{text-align:center;border-radius:32px;padding:64px 24px;overflow:hidden}
-.final .cta{justify-content:center;margin-top:26px}
-footer{padding:34px 0 50px;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-.rv{opacity:0;transform:translateY(40px) scale(.98);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
-.rv.in{opacity:1;transform:none;filter:none}
-.card.rv.in:hover,.step.rv.in:hover{transform:translateY(-6px);transition-delay:0s}
-@media(max-width:900px){.hero,.scan,.safe{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .btn.pri{margin-left:auto}header{min-height:auto;padding-top:110px}.c1{left:6px}.c2{right:6px}.orbit{display:none}}
-@media(max-width:560px){.stats{grid-template-columns:minmax(0,1fr)}.chip{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv,h1 .w{opacity:1;transform:none;filter:none}.mark path,.ic svg path{stroke-dashoffset:0}}
+:root {
+  --p-bg: #111111; --p-surface: #1c1c1c; --p-ink: #f2f2f2; --p-muted: #ababab;
+  --p-accent: #a08672; --p-accent-ink: #111111; --p-action: #a08672; --p-action-ink: #111111;
+  --p-inv-bg: #f2f2f2; --p-inv-surface: #e0e0e0; --p-inv-ink: #111111; --p-inv-muted: #5c5c5c;
+  --p-inv-accent: #a08672; --p-inv-accent-ink: #111111; --p-inv-action: #a08672; --p-inv-action-ink: #111111;
+  --font-display: "Onest", system-ui, sans-serif;
+  --font-text: "Onest", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="glass.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: only what sits inside a visual -->
+<style>
+  /* the hero's window: Runa's real draft screen on the painted frame (still ground when WebGL is off) */
+  .hero__window { background: radial-gradient(120% 60% at 70% 118%, #5d6b4a 0 40%, transparent 41%), radial-gradient(90% 50% at 10% 108%, #4d5e44 0 42%, transparent 43%), linear-gradient(#3e4f5f, #7d8f99 70%, #a6a89a); }
+  /* screenshots: the phone keeps the hero window cut as before; glass.css lays them out whole from 1024px */
+  .hero__window > .shot { height: calc(100% - var(--s-6)); object-fit: cover; object-position: left top; border-radius: 12px 12px 0 0; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 30px 70px -30px rgb(0 0 0 / .8); }
+  .shot { max-width: 100%; height: auto; }
+  .shotwrap .shot, .shotframe .shot { display: block; width: 100%; border-radius: 10px; }
+  /* the four feature panels */
+    @media (min-width: 1024px) { #how .frame--split { aspect-ratio: 1 / 1; } }
+  @media (min-width: 640px) and (max-width: 1023px) { .close__word { font-size: 28vw; } }
+  @media (max-width: 639px) { #how .frame--split { aspect-ratio: 3 / 2; } #how .t-lead { display: none; } #faq .faq__item:nth-child(n+5) { display: none; } }
+  .close__word { line-height: 1.02; padding-top: .04em; }
+  button.ui-pause.ui-pause:focus-visible, button.loop-pause:focus-visible { outline: 2px solid #111; outline-offset: 0; box-shadow: 0 0 0 4px #f2f2f2; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="lg" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/>
-    <feGaussianBlur in="n" stdDeviation="2" result="nb"/>
-    <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
-<div class="bg"><div class="grid-bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-<div class="spot" id="spot"></div>
-
-<nav class="glass lens"><div class="in">
-  <a class="brand" href="#top"><span class="mark" data-logo></span>Runa</a>
-  <div class="links"><a href="#features">Возможности</a><a href="#scan">Распознавание</a><a href="#safe">Безопасность</a><a href="#install">Установка</a><a href="#faq">Вопросы</a></div>
-  <a class="btn pri" href="https://github.com/andrejbarzeno-alt/runa/releases/latest/download/Runa.Setup.0.3.0.exe">Скачать</a>
-</div></nav>
-
-<header id="top"><div class="wrap hero">
-  <div>
-    <div class="pill glass"><span class="dot"></span>Версия 0.3.0 · новое: план сборки</div>
-    <h1 id="h1">Компаньон для Dota 2, который <span class="grad">подсказывает</span>, а не играет за вас</h1>
-    <p class="lead rv">Runa подбирает героев на драфте, узнаёт соперников по верхней панели, строит план предметов под вашего героя и подменяет модели героев — без вмешательства в игру.</p>
-    <div class="cta rv"><a class="btn pri" href="https://github.com/andrejbarzeno-alt/runa/releases/latest/download/Runa.Setup.0.3.0.exe">Скачать для Windows</a><a class="btn ghost glass" href="#features">Что умеет</a></div>
-    <p class="note rv">Windows 10/11 · 151 МБ · бесплатно · <a href="https://github.com/andrejbarzeno-alt/runa/releases">все версии на GitHub</a></p>
+<div class="lg-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<!-- type: software (a desktop app for Dota 2 players)
+     deal: hero centred, nav nav-centre, close close-word, footer footer-dark, rhythm space, buttons arrow, mark wordmark,
+     palette lunar-grey-bronze (a near-black ground and the bronze of a match's gold counter: the colours of the game's own HUD),
+     type onest (dealt familjen, instrument and urbanist have no Cyrillic; Onest is the first software pairing that does),
+     ground sage, effect gradient-mesh in the hero window; every other picture is a real screenshot of the launcher (img/, made by scripts/site-shots.cjs)
+     moments: word-highlight in #principle -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">К содержанию</a>
+    <a class="nav__logo" href="#top">Runa</a>
+    <nav class="nav__links" aria-label="Главное">
+      <div class="nav__item"><a class="nav__link" href="#plan">Сборки</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#features">Возможности <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Во время матча</p>
+              <a href="#features">Враги с экрана<span>Портреты верхней панели</span></a>
+              <a href="#features">Таймеры<span>Рошан, руны, лотосы</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Между матчами</p>
+              <a href="#plan">План сборки<span>Предметы по стадиям</span></a>
+              <a href="#between">Сборки D2PT<span>В магазине игры</span></a>
+              <a href="#between">Модели героев<span>Ваши файлы .vpk</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#how">Данные</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Вопросы</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://github.com/andrejbarzeno-alt/runa/releases/latest/download/Runa.Setup.0.3.0.exe">Скачать для Windows</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Меню">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
-  <div class="stage rv" id="stage">
-    <div class="orbit"></div>
-    <div class="frame glass" id="frame"><img src="shot.jpg" alt="Окно Runa: советник предметов с планом сборки Dragon Knight" width="1224" height="821"><div class="sheen"></div></div>
-    <div class="chip glass c1"><span class="dot"></span>Враги с экрана</div>
-    <div class="chip glass c2">Power Treads · <b>хватает золота</b></div>
-    <div class="chip glass c3">Распознавание за <b>~16 мс</b></div>
-  </div>
-</div></header>
+</header>
 
-<div class="marquee"><div class="track" id="mq"></div></div>
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#features"><span>0.3.0</span><span class="muted">сборки D2PT</span></a>
+        <h1 id="hero-h">Помощник для игроков Dota 2</h1>
+        <p class="hero__lead">Runa подсказывает пики на драфте, ставит сборку под вашего героя в магазин игры и ведёт таймеры матча. Бесплатно, для Windows 10 и 11.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://github.com/andrejbarzeno-alt/runa/releases/latest/download/Runa.Setup.0.3.0.exe">Скачать для Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="https://github.com/andrejbarzeno-alt/runa/releases">Смотреть версии на GitHub</a>
+        </div>
+      </div>
+      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="7">
+        <img class="ly-piece shot" src="img/app-draft-1280.jpg" srcset="img/app-draft-640.jpg 640w, img/app-draft-1280.jpg 1280w, img/app-draft.jpg 2560w" sizes="(max-width: 639px) 100vw, 1000px" width="2560" height="1370" alt="Окно Runa на драфте: враги и союзники, лучшие пики против них с процентами" fetchpriority="high" data-source="client" data-subject="экран Runa">
+      </div>
+    </div></div>
+  </section>
 
-<section id="features"><div class="wrap">
-  <h2 class="rv">Всё, что нужно между матчами и во время игры</h2>
-  <p class="sub rv">Данные — из официальной интеграции Valve (Game State Integration) и открытой статистики OpenDota.</p>
-  <div class="cards" id="feats"></div>
-</div></section>
+  <section class="section sec-auto" id="plan" aria-labelledby="plan-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="plan-h">План сборки под вашего героя</h2>
+        <div class="span-6 start-7 stack-4"><p class="muted">Runa раскладывает популярные предметы героя по стадиям игры с медианным временем покупки из OpenDota и показывает, сколько золота не хватает на следующий.</p><p><a class="link" href="#features">Смотреть возможности</a></p></div>
+      </div>
+      <div class="glass shotframe" data-visual data-reveal>
+        <img class="shot" src="img/app-items-1280.jpg" srcset="img/app-items-640.jpg 640w, img/app-items-1280.jpg 1280w, img/app-items.jpg 2560w" sizes="(max-width: 1279px) 100vw, 1280px" width="2560" height="1370" alt="Советник предметов в Runa: следующий предмет, золото до него и план сборки по стадиям" loading="lazy" data-source="client" data-subject="экран Runa">
+      </div>
+    </div>
+  </section>
 
-<section id="scan"><div class="wrap scan">
-  <div class="rv">
-    <h2>Видит панель героев так же, как вы</h2>
-    <p class="sub">Runa снимает окно игры, сравнивает каждый портрет в верхней панели с изображениями героев и подставляет врагов в советник. Пустые слоты и интерфейс отсекаются, косметику достаточно указать один раз.</p>
-    <div class="stats">
-      <div class="stat glass"><b data-n="10">0</b><span>слотов за проход</span></div>
-      <div class="stat glass"><b data-n="16" data-s=" мс">0</b><span>на распознавание</span></div>
-      <div class="stat glass"><b data-n="5" data-s=" с">0</b><span>между проверками</span></div>
+  <section class="section sec-auto" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="features-h">Что Runa делает в матче. <span class="muted">Враги и таймеры без вкладок браузера.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-6 m-nolift glass" data-reveal>
+            <h3>Узнаёт врагов по верхней панели</h3>
+            <p>Runa сравнивает портреты в верхней панели с героями примерно за 16 мс, сама подставляет врагов и показывает их угрозы.</p>
+            <div class="shotwrap"><img class="shot" src="img/app-enemies-1280.jpg" srcset="img/app-enemies-640.jpg 640w, img/app-enemies-1280.jpg 1280w, img/app-enemies.jpg 2560w" sizes="(max-width: 1023px) 100vw, 640px" width="2560" height="1370" alt="Советник предметов в Runa: враги с их угрозами и что собрать против них" loading="lazy" data-source="client" data-subject="экран Runa"></div>
+          </article>
+          <article class="card card--row span-6 m-nolift glass" data-reveal>
+            <h3>Ведёт таймеры матча</h3>
+            <p>Пуллы, стаки, руны и лотосы считаются по игровому времени из GSI. Смерть Рошана Runa замечает сама.</p>
+            <div class="shotwrap"><img class="shot" src="img/app-timers-1280.jpg" srcset="img/app-timers-640.jpg 640w, img/app-timers-1280.jpg 1280w, img/app-timers.jpg 2560w" sizes="(max-width: 1023px) 100vw, 640px" width="2560" height="1370" alt="Таймеры Runa: пулл, стак лагеря, руны и лотосы по игровому времени" loading="lazy" data-source="client" data-subject="экран Runa"></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sec-auto" id="between" aria-labelledby="between-h">
+    <div class="wrap">
+        <div class="section-head">
+          <h2 id="between-h">Что Runa готовит до матча. <span class="muted">Сборки и ваши модели.</span></h2>
+        </div>
+      <div class="grid">
+        <article class="card card--row span-6 m-nolift glass" data-reveal>
+            <h3>Ставит сборки D2PT в магазин</h3>
+            <p>Раз в день Runa загружает самые частые сборки пабов 7000+ MMR и ставит их вместо стандартных сборок игры.</p>
+            <div class="shotwrap"><img class="shot" src="img/app-builds-1280.jpg" srcset="img/app-builds-640.jpg 640w, img/app-builds-1280.jpg 1280w, img/app-builds.jpg 2560w" sizes="(max-width: 1023px) 100vw, 640px" width="2560" height="1370" alt="Настройки Runa: распознавание героев, источник данных и сборки D2PT в игре" loading="lazy" data-source="client" data-subject="экран Runa"></div>
+          </article>
+        <article class="card card--row span-6 m-nolift glass" data-reveal>
+            <h3>Подключает ваши модели героев</h3>
+            <p>Выбранные файлы .vpk склеиваются в один пак в папке языка игры. Вернуть оригинал можно одной кнопкой.</p>
+            <div class="shotwrap"><img class="shot" src="img/app-mods-1280.jpg" srcset="img/app-mods-640.jpg 640w, img/app-mods-1280.jpg 1280w, img/app-mods.jpg 2560w" sizes="(max-width: 1023px) 100vw, 640px" width="2560" height="1370" alt="Раздел моделей в Runa: список героев и выбор модели для Abaddon" loading="lazy" data-source="client" data-subject="экран Runa"></div>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="principle" data-moment="word-highlight" aria-label="Как Runa видит игру">
+    <div class="wrap">
+      <p class="t-label">Как Runa видит игру</p>
+      <p class="mo-wh__text">Runa не читает память игры и ничего в неё не внедряет. Данные матча приходят через <strong>официальную интеграцию Valve</strong>, а героев она узнаёт по картинке экрана, как обычная запись видео.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Вопросы</h2>
+          <a class="link" href="https://github.com/andrejbarzeno-alt/runa/issues">Задать вопрос на GitHub</a>
+        </div>
+        <div class="faq span-6 start-7 glass lg-pad" data-reveal>
+          <div class="faq__item"><h3>Могут ли забанить за Runa?</h3><p>Runa не читает память игры и не внедряется в неё. Данные идут через интеграцию Valve, героев она узнаёт по картинке экрана.</p></div>
+          <div class="faq__item"><h3>Почему не узнаётся герой в панели?</h3><p>Обычно мешает образ вроде арканы. Укажите героя один раз, дальше Runa узнаёт его сама.</p></div>
+          <div class="faq__item"><h3>Где появятся сборки D2PT?</h3><p>В магазине, в стандартных предметах героя, после перезапуска Dota. Искать в «Всех сборках» не нужно.</p></div>
+          <div class="faq__item"><h3>Нужно ли что-то настраивать в Dota?</h3><p>Нет. Runa сама кладёт файл интеграции GSI в папку игры и добавляет параметр запуска в Steam.</p></div>
+          <div class="faq__item"><h3>Windows предупреждает об установщике</h3><p>Установщик пока не подписан. Нажмите «Подробнее», затем «Выполнить в любом случае».</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="how-h">Откуда Runa берёт данные</h2>
+          <p class="t-lead">Три источника сходятся в одном окне, а оно раздаёт подсказки по вкладкам.</p>
+          <ul class="facts">
+            <li>Game State Integration: время, герой, золото и события матча</li>
+            <li>OpenDota: матчапы героев и тайминги предметов</li>
+            <li>Dota2ProTracker: сборки пабов 7000+ MMR</li>
+          </ul>
+          <a class="link" href="#faq">Прочитать вопросы</a>
+        </div>
+        <div class="frame frame--split span-6 start-7" data-visual data-reveal>
+          <div class="panel panel--flush" data-dg-still><div class="dg" data-diagram><script type="application/json">{"layout":"bowtie","motion":{"pulse":"none"},"alt":"Данные игры, статистика OpenDota и сборки Dota2ProTracker сходятся в Runa и расходятся на драфт, сборки, таймеры и модели.","sources":[{"label":"Dota 2","icon":"steam","sub":"Game State Integration"},{"label":"OpenDota","icon":"ui:chart-no-axes-column-increasing","sub":"Матчапы"},{"label":"D2PT","icon":"ui:trending-up","sub":"Сборки 7000+"}],"core":{"label":"Runa","icon":"ui:zap"},"targets":[{"label":"Драфт","icon":"ui:users","sub":"Пики и баны"},{"label":"Сборки","icon":"ui:shopping-bag","sub":"Магазин игры"},{"label":"Таймеры","icon":"ui:clock","sub":"Рошан и руны"},{"label":"Модели","icon":"ui:box","sub":"Ваши .vpk"}]}</script></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" style="--hm: 2" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Runa для Windows 10 и 11</h2><p class="t-lead">Бесплатно, 151 МБ, ставится за минуту.</p></div>
+        <a class="btn btn--primary" href="https://github.com/andrejbarzeno-alt/runa/releases/latest/download/Runa.Setup.0.3.0.exe">Скачать для Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Runa</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">Runa</a>
+          <p class="footer__lede">Помощник для Dota 2: драфт, сборки, таймеры и модели героев.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Скачать</h3><ul><li><a href="https://github.com/andrejbarzeno-alt/runa/releases/latest/download/Runa.Setup.0.3.0.exe">Windows 10 и 11</a></li><li><a href="#faq">Установка</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Программа</h3><ul><li><a href="#plan">Сборки</a></li><li><a href="#features">Возможности</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Помощь</h3><ul><li><a href="#how">Данные</a></li><li><a href="#faq">Вопросы</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>GitHub</h3><ul><li><a href="https://github.com/andrejbarzeno-alt/runa/releases">Все версии</a></li><li><a href="https://github.com/andrejbarzeno-alt/runa/issues">Вопросы и ошибки</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Runa. Неофициальное приложение: Dota 2 и Steam — товарные знаки Valve Corporation.</span>
+        <div class="socials"></div>
+      </div>
     </div>
   </div>
-  <div class="rv">
-    <div class="bar glass">
-      <div class="slots" id="slots"><div class="beam"></div></div>
-      <div class="log" id="log"></div>
-    </div>
-    <p class="note">Схема работы, не запись реального матча.</p>
-  </div>
-</div></section>
+</footer>
 
-<section id="safe"><div class="wrap safe">
-  <div class="rv">
-    <h2>Честно по отношению к игре</h2>
-    <p class="sub">Runa смотрит только на то, что видите вы, и на то, что игра сама отдаёт через официальный канал.</p>
-  </div>
-  <ul class="list" id="safe-list"></ul>
-</div></section>
-
-<section id="install"><div class="wrap">
-  <h2 class="rv">Установка за минуту</h2>
-  <p class="sub rv">Установщик ставит Runa для текущего пользователя, создаёт ярлык и сам открывает приложение.</p>
-  <div class="steps" id="steps"></div>
-</div></section>
-
-<section id="faq"><div class="wrap">
-  <h2 class="rv">Вопросы</h2>
-  <div id="faq-list"></div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="final glass lens rv">
-    <h2>Готовы к следующему матчу?</h2>
-    <p class="sub" style="margin:0 auto">Скачайте Runa, укажите папку Dota 2 и нажмите «Играть».</p>
-    <div class="cta"><a class="btn pri" href="https://github.com/andrejbarzeno-alt/runa/releases/latest/download/Runa.Setup.0.3.0.exe">Скачать для Windows</a><a class="btn ghost glass" href="https://github.com/andrejbarzeno-alt/runa">GitHub</a></div>
-  </div>
-</div></section>
-
-<footer><div class="wrap">
-  <span class="brand"><span class="mark" data-logo></span>Runa</span>
-  <span>Неофициальное приложение. Dota 2 — товарный знак Valve Corporation; Runa с Valve не связана.</span>
-</div></footer>
-
-<script>
-{
-const P={draft:['M4 6h7v7H4z','M13 11h7v7h-7z','M11 9.5h2','M8 13v4h5'],items:['M5 8h14l-1.2 11H6.2z','M9 8V6a3 3 0 0 1 6 0v2'],eye:['M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z','M12 9.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z'],cube:['M12 3l8 4.5v9L12 21l-8-4.5v-9z','M4 7.5l8 4.5 8-4.5','M12 12v9'],play:['M7 5v14l12-7z'],wave:['M3 12c2.5-4 4.5-4 7 0s4.5 4 7 0 3.5-3 4-3']};
-const svg=(k)=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[k].map(d=>`<path d="${d}"/>`).join('')}</svg>`;
-const logo=`<svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">${['M32 8 54 32 32 56 10 32 32 8Z','M27 19v26','M27 19l10 7-10 7','M27 33l11 12'].map(d=>`<path d="${d}"/>`).join('')}</svg>`;
-document.querySelectorAll('[data-logo]').forEach(e=>e.innerHTML=logo);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const h1=document.getElementById('h1');
-let wi=0;
-const delay=()=>(0.15+wi++*0.07)+'s';
-[...h1.childNodes].forEach(n=>{
-  if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const s=document.createElement('span');s.className='w';s.style.animationDelay=delay();s.textContent=t;f.append(s)});n.replaceWith(f)}
-  else{n.classList.add('w');const d=delay();n.style.animationDelay=d+',0s'}
-});
-
-const feats=[
- ['draft','Драфт-помощник','Контрпики по матчапам OpenDota с поправкой на малые выборки, синергия с союзниками и фильтр по позиции.'],
- ['eye','Герои с экрана','Во время матча Runa узнаёт героев по портретам в верхней панели и сама подставляет врагов.'],
- ['items','План сборки','Популярные предметы вашего героя по стадиям, обычное время покупки и следующий предмет: сколько золота не хватает и когда он будет по GPM.'],
- ['wave','Контр-предметы','Что собрать против конкретных врагов и их предметов: невидимость, магия, пассивки, сейвы.'],
- ['cube','Модели героев','Ваши .vpk-модели по списку героев: всё склеивается в один файл в папке языка игры. Откат в один клик.'],
- ['play','Запуск игры','Кнопка «Играть» подключает интеграцию и выбранные модели и запускает Dota 2 через Steam.']];
-document.getElementById('feats').innerHTML=feats.map(([i,t,d],k)=>`<div class="card glass rv" style="transition-delay:${k%3*.08}s"><div class="ic">${svg(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
-
-document.getElementById('mq').innerHTML=[0,1].map(()=>['Драфт-помощник','Контрпики OpenDota','Герои с экрана','План сборки','Время до предмета по GPM','Контр-предметы','Модели героев','Game State Integration','Без инжектов'].map(t=>`<span>${t}</span>`).join('')).join('');
-
-const safe=[
- [1,'Только экран и официальный GSI','Распознавание читает пиксели окна игры, данные матча приходят через интеграцию Valve.'],
- [1,'Модели — только ваши и только локально','Runa ничего не скачивает сама; файлы Valve, включая gameinfo.gi, не меняются.'],
- [1,'Чужие моды не трогаются','Если у вас стоит другой менеджер модов, его файлы остаются на месте.'],
- [0,'Никакого чтения памяти и инжектов','Runa не лезет в процесс игры и не показывает скрытую информацию вроде вражеских вардов.']];
-document.getElementById('safe-list').innerHTML=safe.map(([ok,b,s],k)=>`<li class="glass rv" style="transition-delay:${k*.08}s"><span class="ok${ok?'':' no'}">${ok?'✓':'✕'}</span><div><b>${b}</b><span>${s}</span></div></li>`).join('');
-
-const steps=[['Запустите установщик','Runa Setup 0.3.0.exe — установка идёт сама, с анимацией.'],['Укажите Dota 2','Runa находит игру через Steam; если нет — выберите папку «dota 2 beta».'],['Добавьте модели','«Модели» → «Импорт папки»: архивы и .vpk разложатся по героям.'],['Нажмите «Играть»','Для распознавания включите в игре режим «Окно без рамки».']];
-document.getElementById('steps').innerHTML=steps.map(([b,s],k)=>`<div class="step glass rv" style="transition-delay:${k*.1}s"><b>${b}</b><span>${s}</span></div>`).join('');
-
-const faq=[
- ['Можно ли за это получить бан?','Runa не читает память игры и не внедряется в неё: данные идут через официальную интеграцию Valve, а распознавание работает по картинке экрана, как обычная запись видео. Модели — это локальная подмена файлов только у вас; другие игроки их не видят.'],
- ['Почему не узнаётся герой в панели?','Скорее всего, на нём косметический образ (persona, arcana). Runa покажет вырезку портрета — укажите героя один раз, дальше он узнаётся сам.'],
- ['Мои модели не видны в игре','Полностью перезапустите Dota после применения. Если другой менеджер модов меняет того же героя, побеждает мод с меньшим номером pak.'],
- ['Windows предупреждает об установщике','Установщик пока не подписан сертификатом, поэтому SmartScreen может показать «Windows защитила ваш компьютер». Нажмите «Подробнее» → «Выполнить в любом случае».'],
- ['Нужен ли интернет?','Для статистики OpenDota — да, но данные кэшируются на сутки, и без сети Runa работает на последнем кэше.']];
-document.getElementById('faq-list').innerHTML=faq.map(([q,a])=>`<details class="glass rv"><summary>${q}</summary><p>${a}</p></details>`).join('');
-
-const cols=[['#3a7bd5','#00d2ff'],['#c94b4b','#4b134f'],['#f7971e','#ffd200'],['#11998e','#38ef7d'],['#8e2de2','#4a00e0'],null,['#e44d26','#f16529'],['#283c86','#45a247'],['#ff512f','#dd2476'],['#1d976c','#93f9b9'],['#614385','#516395']];
-const names=['Pudge','Lion','Juggernaut','Earthshaker','Crystal Maiden','Phantom Assassin','Invoker','Axe','Lina','Ogre Magi'];
-const slots=document.getElementById('slots');
-slots.insertAdjacentHTML('beforeend',cols.map(c=>c?`<div class="slot" style="--c1:${c[0]};--c2:${c[1]}"></div>`:`<div class="slot gap">19:14</div>`).join(''));
-const sl=[...slots.querySelectorAll('.slot:not(.gap)')];
-const log=document.getElementById('log');
-let step=0;
-const tick=()=>{
-  const i=step%12;
-  if(i===0){sl.forEach(s=>s.classList.remove('hit'));log.innerHTML=''}
-  if(i<10){sl[i].classList.add('hit');log.insertAdjacentHTML('afterbegin',`<div><span>${i<5?'Силы Света':'Силы Тьмы'} · ${names[i]}</span><b>${(0.86+((i*37)%12)/100).toFixed(2)}</b></div>`);while(log.children.length>3)log.lastChild.remove()}
-  step++;
-};
-if(reduce){sl.forEach(s=>s.classList.add('hit'))}else{setInterval(tick,420)}
-
-const count=(el)=>{const n=+el.dataset.n,s=el.dataset.s||'';if(reduce){el.textContent=n+s;return}const t0=performance.now();const f=(t)=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-(1-p)**3))+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
-const spot=document.getElementById('spot'),frame=document.getElementById('frame'),stage=document.getElementById('stage');
-addEventListener('pointermove',(e)=>{
-  spot.style.setProperty('--mx',e.clientX+'px');spot.style.setProperty('--my',e.clientY+'px');
-  const g=e.target.closest&&e.target.closest('.glass');
-  if(g){const r=g.getBoundingClientRect();g.style.setProperty('--gx',(e.clientX-r.left)+'px');g.style.setProperty('--gy',(e.clientY-r.top)+'px')}
-},{passive:true});
-if(!reduce){
-  stage.addEventListener('pointermove',(e)=>{const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;frame.style.setProperty('--ry',(x*16)+'deg');frame.style.setProperty('--rx',(-y*12)+'deg')});
-  stage.addEventListener('pointerleave',()=>{frame.style.setProperty('--ry','-10deg');frame.style.setProperty('--rx','6deg')});
-}
-}
-</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script src="glass.js" defer></script>
 </body>
 </html>
