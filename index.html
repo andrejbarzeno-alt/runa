@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runa — компаньон для Dota 2</title>
+<meta name="claude:search" content="Лендинг десктоп-приложения Runa — компаньона для Dota 2 для Windows. Тёмная страница с мятным акцентом: скриншот лаунчера, драфт-помощник, советник предметов, распознавание героев с экрана и менеджер моделей. Похоже на страницу продукта или игрового оверлея.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--bg2:#07110d;--card:#0b1612;--line:rgba(94,242,194,.16);--ink:#e9fff7;--mute:#8fb3a6;--acc:#5ef2c2}
+:root[data-theme=light]{color-scheme:light;--bg:#f2fbf7;--bg2:#e3f5ee;--card:#fff;--line:rgba(7,80,58,.16);--ink:#06231a;--mute:#3e6457;--acc:#0a9c72}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(180deg,#121a17,#000);display:grid;place-items:center;color:var(--acc);box-shadow:0 0 18px rgba(94,242,194,.25)}
+nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.btn.pri{background:var(--acc);color:#02130d;border-color:transparent;box-shadow:0 8px 30px rgba(94,242,194,.28)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+header{position:relative;padding:72px 0 64px;background:radial-gradient(900px 500px at 80% 10%,rgba(94,242,194,.16),transparent 60%),radial-gradient(700px 420px at 5% 90%,rgba(94,242,194,.08),transparent 60%),var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:48px;align-items:center}
+h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05;margin:0 0 18px;font-weight:800;letter-spacing:-.02em}
+.lead{font-size:18px;color:var(--mute);max-width:34em;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+.shot{border-radius:22px;border:1px solid var(--line);box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 6px rgba(94,242,194,.05);width:100%;height:auto;display:block}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 12px;letter-spacing:-.01em}
+.sub{color:var(--mute);max-width:42em;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{margin:14px 0 6px;font-size:19px}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(94,242,194,.1);color:var(--acc)}
+.safe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.list li b{display:block}
+.list li span{color:var(--mute);font-size:15px}
+.ok{flex:none;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#02130d;display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:2px}
+.no{background:transparent;border:1.5px solid #ff6b6b;color:#ff6b6b}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{counter-increment:s;padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.step::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#02130d;font-weight:800;margin-bottom:12px}
+.step b{display:block;margin-bottom:4px}
+.step span{color:var(--mute);font-size:15px}
+details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mute);margin:10px 0 0}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+dialog{max-width:460px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:26px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+code{background:rgba(94,242,194,.1);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+@media(max-width:860px){.hero,.safe{grid-template-columns:minmax(0,1fr)}header{padding-top:44px}nav .links{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="mark" id="logo1"></span>Runa</a>
+  <div class="links"><a href="#features">Возможности</a><a href="#safe">Безопасность</a><a href="#install">Установка</a><a href="#faq">Вопросы</a></div>
+  <a class="btn pri" href="https://github.com/andrejbarzeno-alt/runa/releases/latest/download/Runa.Setup.0.3.0.exe">Скачать</a>
+</div></nav>
+
+<header id="top"><div class="wrap hero">
+  <div>
+    <h1>Компаньон для Dota 2, который подсказывает, а не играет за вас</h1>
+    <p class="lead">Runa подбирает героев на драфте, узнаёт соперников по верхней панели, строит план предметов под вашего героя и подменяет модели героев — без вмешательства в игру.</p>
+    <div class="cta"><a class="btn pri" href="https://github.com/andrejbarzeno-alt/runa/releases/latest/download/Runa.Setup.0.3.0.exe">Скачать для Windows</a><a class="btn" href="#features">Что умеет</a></div>
+    <p class="note">Версия 0.3.0 · Windows 10/11 · 151 МБ · бесплатно · <a href="https://github.com/andrejbarzeno-alt/runa/releases">все версии на GitHub</a></p>
+  </div>
+  <img class="shot" src="shot.jpg" alt="Окно Runa: советник предметов с планом сборки Dragon Knight" width="1224" height="821">
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2>Всё, что нужно между матчами и во время игры</h2>
+  <p class="sub">Данные — из официальной интеграции Valve (Game State Integration) и открытой статистики OpenDota.</p>
+  <div class="grid" id="feats"></div>
+</div></section>
+
+<section id="safe" class="alt"><div class="wrap safe">
+  <div>
+    <h2>Честно по отношению к игре</h2>
+    <p class="sub">Runa смотрит только на то, что видите вы, и на то, что игра сама отдаёт через официальный канал.</p>
+  </div>
+  <ul class="list" id="safe-list"></ul>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Установка за минуту</h2>
+  <p class="sub">Установщик ставит Runa для текущего пользователя, создаёт ярлык и сам открывает приложение.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+  <h2>Вопросы</h2>
+  <div id="faq-list"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span class="brand"><span class="mark" id="logo2"></span>Runa</span>
+  <span>Неофициальное приложение. Dota 2 — товарный знак Valve Corporation; Runa с Valve не связана.</span>
+</div></footer>
+
+
+<script>
+{
+const P={draft:['M4 6h7v7H4z','M13 11h7v7h-7z','M11 9.5h2','M8 13v4h5'],items:['M5 8h14l-1.2 11H6.2z','M9 8V6a3 3 0 0 1 6 0v2'],eye:['M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z','M12 9.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z'],cube:['M12 3l8 4.5v9L12 21l-8-4.5v-9z','M4 7.5l8 4.5 8-4.5','M12 12v9'],play:['M7 5v14l12-7z'],wave:['M3 12c2.5-4 4.5-4 7 0s4.5 4 7 0 3.5-3 4-3']};
+const svg=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[k].map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+const logo=`<svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">${['M32 8 54 32 32 56 10 32 32 8Z','M27 19v26','M27 19l10 7-10 7','M27 33l11 12'].map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+document.getElementById('logo1').innerHTML=logo;document.getElementById('logo2').innerHTML=logo;
+const feats=[
+ ['draft','Драфт-помощник','Контрпики по матчапам OpenDota с поправкой на малые выборки, синергия с союзниками и фильтр по позиции.'],
+ ['eye','Герои с экрана','Во время матча Runa узнаёт всех 10 героев по портретам в верхней панели и сама подставляет врагов. Косметику достаточно указать один раз.'],
+ ['items','План сборки','Популярные предметы вашего героя по стадиям, обычное время покупки и следующий предмет: сколько золота не хватает и когда он будет по текущему GPM.'],
+ ['wave','Контр-предметы','Что собрать против конкретных врагов и их предметов: невидимость, магия, пассивки, сейвы.'],
+ ['cube','Модели героев','Ваши .vpk-модели по списку героев: одна модель на героя, всё склеивается в один файл и ставится в папку языка игры. Откат в один клик.'],
+ ['play','Запуск игры','Кнопка «Играть» подключает интеграцию и выбранные модели и запускает Dota 2 через Steam.']];
+document.getElementById('feats').innerHTML=feats.map(([i,t,d])=>`<div class="card"><div class="ic">${svg(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+const safe=[
+ [1,'Только экран и официальный GSI','Распознавание читает пиксели окна игры, данные матча приходят через интеграцию Valve.'],
+ [1,'Модели — только ваши и только локально','Runa ничего не скачивает сама; файлы Valve, включая gameinfo.gi, не меняются.'],
+ [1,'Чужие моды не трогаются','Если у вас стоит другой менеджер модов, его файлы остаются на месте.'],
+ [0,'Никакого чтения памяти и инжектов','Runa не лезет в процесс игры и не показывает скрытую информацию вроде вражеских вардов.']];
+document.getElementById('safe-list').innerHTML=safe.map(([ok,b,s])=>`<li><span class="ok${ok?'':' no'}">${ok?'✓':'✕'}</span><div><b>${b}</b><span>${s}</span></div></li>`).join('');
+const steps=[['Запустите установщик','Runa Setup 0.3.0.exe — установка идёт сама, с анимацией.'],['Укажите Dota 2','Runa находит игру через Steam; если нет — выберите папку «dota 2 beta».'],['Добавьте модели','«Модели» → «Импорт папки»: архивы и .vpk разложатся по героям.'],['Нажмите «Играть»','Для распознавания включите в игре режим «Окно без рамки».']];
+document.getElementById('steps').innerHTML=steps.map(([b,s])=>`<div class="step"><b>${b}</b><span>${s}</span></div>`).join('');
+const faq=[
+ ['Можно ли за это получить бан?','Runa не читает память игры и не внедряется в неё: данные идут через официальную интеграцию Valve, а распознавание работает по картинке экрана, как обычная запись видео. Модели — это локальная подмена файлов только у вас; другие игроки их не видят.'],
+ ['Почему не узнаётся герой в панели?','Скорее всего, на нём косметический образ (persona, arcana). Runa покажет вырезку портрета — укажите героя один раз, дальше он узнаётся сам.'],
+ ['Мои модели не видны в игре','Полностью перезапустите Dota после применения. Если у вас другой менеджер модов меняет того же героя, побеждает мод с меньшим номером pak.'],
+ ['Windows предупреждает об установщике','Установщик пока не подписан сертификатом, поэтому SmartScreen может показать «Windows защитила ваш компьютер». Нажмите «Подробнее» → «Выполнить в любом случае».'],
+ ['Нужен ли интернет?','Для статистики OpenDota — да, но данные кэшируются на сутки, и без сети Runa работает на последнем кэше.']];
+document.getElementById('faq-list').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
