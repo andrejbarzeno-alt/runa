@@ -1,0 +1,83 @@
+/* Runa · кабинет и админка: общий вид страниц после входа. */
+main > section.pg { height: auto; max-height: none; overflow: visible; }
+.pg { padding-block: calc(var(--s-9) + 40px) var(--s-9); min-height: 100svh; }
+.pg-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); margin-bottom: var(--s-7); }
+.pg-head h1 { font-size: clamp(2.2rem, 4vw, 3.6rem); line-height: 1.02; }
+.pg-head .t-lead { margin-top: 6px; }
+.pg-head__side { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.avatar { position: relative; width: 76px; height: 76px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-display); font-size: 2rem; color: #111; background: conic-gradient(from var(--av-a, 0deg), #a08672, #e6d2bb, #6f8a6a, #a08672);
+  animation: av-spin 9s linear infinite; }
+.avatar::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #1b1916; }
+.avatar span, .avatar img { position: relative; z-index: 1; }
+.avatar span { color: #e9d9c6; }
+.avatar img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; }
+@property --av-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes av-spin { to { --av-a: 360deg; } }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .8rem;
+  background: color-mix(in oklab, var(--accent) 22%, transparent); color: var(--ink); border: 1px solid color-mix(in oklab, var(--accent) 50%, transparent); }
+.pg-grid { gap: var(--s-5); align-items: start; }
+.pg-card { padding: var(--s-6); display: grid; gap: var(--s-4); align-content: start; border-radius: 20px; }
+.pg-card h2 { font-size: 1.3rem; line-height: 1.2; }
+.pg-card .form { grid-template-columns: 1fr; }
+.pg-tabs { margin-bottom: var(--s-6); }
+.pg-panel[hidden] { display: none; }
+.pg-panel { animation: pg-in .35s ease; }
+@keyframes pg-in { from { opacity: 0; transform: translateY(8px); } }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+@media (min-width: 900px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.kpi { padding: var(--s-5); border-radius: 18px; }
+.kpi dt { color: var(--muted); font-size: .85rem; }
+.kpi dd { margin: 6px 0 0; font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.kpi small { display: block; margin-top: 6px; color: var(--muted); }
+.stats3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.stats3 dt { color: var(--muted); font-size: .85rem; }
+.stats3 dd { margin: 4px 0 0; font-family: var(--font-display); font-size: 1.3rem; }
+.log { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.log b { display: block; font-family: var(--font-display); font-weight: 500; }
+.log span { color: var(--muted); }
+.dl-progress { height: 6px; border-radius: 3px; background: color-mix(in oklab, var(--ink) 12%, transparent); overflow: hidden; }
+.dl-progress i { display: block; height: 100%; width: var(--p, 0%); background: var(--accent); transition: width .2s linear; }
+.dl-progress[hidden], [data-gate][hidden] { display: none; }
+
+/* таблицы */
+.tbl-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); }
+.tbl { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 560px; }
+.tbl th, .tbl td { padding: 12px 14px; text-align: left; border-bottom: 1px solid color-mix(in oklab, var(--ink) 8%, transparent); white-space: nowrap; }
+.tbl th { color: var(--muted); font-weight: 500; font-size: .82rem; }
+.tbl th button { all: unset; cursor: pointer; }
+.tbl th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tbl tbody tr { transition: background .2s; }
+.tbl tbody tr:hover { background: color-mix(in oklab, var(--accent) 8%, transparent); }
+.tbl td.num { font-variant-numeric: tabular-nums; }
+.win { color: #8fc78a; } .loss { color: #e48a7c; }
+
+/* кольцо винрейта */
+.ring { --v: 0; width: 132px; height: 132px; flex: none; }
+.ring circle { fill: none; stroke-width: 10; }
+.ring .bg { stroke: color-mix(in oklab, var(--ink) 10%, transparent); }
+.ring .fg { stroke: var(--accent); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%;
+  stroke-dasharray: 314.16; stroke-dashoffset: calc(314.16 * (1 - var(--v))); transition: stroke-dashoffset 1.2s cubic-bezier(.2, .7, .2, 1); }
+.ring text { fill: var(--ink); font-family: var(--font-display); font-size: 22px; text-anchor: middle; dominant-baseline: middle; }
+.dota-top { display: flex; gap: var(--s-5); align-items: center; flex-wrap: wrap; }
+.dota-who { display: flex; gap: 14px; align-items: center; }
+.dota-who img { width: 56px; height: 56px; border-radius: 12px; }
+.matches { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.matches li { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px;
+  background: color-mix(in oklab, var(--ink) 4%, transparent); animation: pg-in .4s ease both; animation-delay: var(--d, 0ms); }
+.matches li i { width: 8px; height: 30px; border-radius: 4px; background: #e48a7c; }
+.matches li.w i { background: #8fc78a; }
+.matches .muted { font-size: .85rem; }
+
+/* график */
+.chart { width: 100%; height: 220px; display: block; }
+.chart rect { transition: opacity .2s; }
+.chart rect:hover { opacity: .75; }
+.chart .ax { fill: var(--muted); font-size: 10px; }
+.legend { display: flex; gap: 16px; font-size: .85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.ann-preview { padding: 10px 16px; border-radius: 12px; background: linear-gradient(90deg, #a08672, #c7ad93); color: #111; font-size: .9rem; }
+.ann-preview:empty::before { content: "Объявления нет — на сайте ничего не показывается."; opacity: .7; }
+.search { max-width: 320px; }
+@media (max-width: 639px) { .pg-card { padding: var(--s-5); } .stats3 { grid-template-columns: 1fr 1fr; } .pg-head__side { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .avatar { animation: none; } .pg-panel, .matches li { animation: none; } .ring .fg { transition: none; } }

@@ -29,6 +29,22 @@ export function reason(e) {
 
 const mb = (n) => (n / 1048576).toFixed(0);
 
+/** Админ ли вошедший (таблица admins, функция is_admin в Supabase). */
+export async function isAdmin() {
+  try {
+    const { data, error } = await (await client()).rpc('is_admin');
+    return !error && data === true;
+  } catch { return false; }
+}
+
+/** Объявление на главной из настроек сайта (меняется в админке). */
+export async function announcement() {
+  try {
+    const { data } = await (await client()).from('site_config').select('value').eq('key', 'announcement').maybeSingle();
+    return data?.value ?? null;
+  } catch { return null; }
+}
+
 /**
  * Качает части установщика по временным ссылкам (10 минут), сохраняет одним файлом
  * и отмечает скачивание в профиле (user_metadata: downloads, lastDownload, lastVersion).
@@ -56,6 +72,7 @@ export async function downloadInstaller(onProgress) {
   const a = Object.assign(document.createElement('a'), { href: url, download: cfg.fileName });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 120000);
+  try { await s.from('downloads').insert({ version: cfg.version }); } catch { /* для статистики, не обязательно */ }
   try {
     const { data } = await s.auth.getUser();
     const meta = data.user?.user_metadata ?? {};

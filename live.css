@@ -1,0 +1,79 @@
+/* Runa · живая главная: тур по экранам, увеличение скриншотов, появление блоков, счётчики, объявление.
+   Всё движение выключается при prefers-reduced-motion. */
+
+/* объявление из админки (site_config.announcement) */
+.announce { position: relative; z-index: 5; display: flex; justify-content: center; gap: 10px; align-items: center;
+  padding: 10px 20px; font-size: .9rem; color: var(--p-accent-ink, #111); background: linear-gradient(90deg, #a08672, #c7ad93, #a08672);
+  background-size: 200% 100%; animation: ann-shift 8s linear infinite; }
+.announce[hidden] { display: none; }
+.announce a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+@keyframes ann-shift { to { background-position: -200% 0; } }
+
+/* тур по экранам Runa */
+.tour__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-5); }
+.tour__tab { position: relative; padding: 10px 16px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--ink) 16%, transparent);
+  background: color-mix(in oklab, var(--ink) 4%, transparent); color: var(--ink); font: inherit; font-size: .92rem; cursor: pointer;
+  transition: background .25s, border-color .25s, transform .15s; }
+.tour__tab:hover { border-color: color-mix(in oklab, var(--accent) 70%, transparent); transform: translateY(-1px); }
+.tour__tab:active { transform: translateY(1px) scale(.98); }
+.tour__tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #111; }
+.tour__tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tour__tab .tour__bar { position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; opacity: .5; }
+.tour__stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); align-items: center; }
+@media (min-width: 1024px) { .tour__stage { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-7); } }
+.tour__text { min-height: 12rem; }
+.tour__text h3 { font-family: var(--font-display); font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.1; margin-bottom: var(--s-3); }
+.tour__text p { color: var(--muted); font-size: 1.05rem; }
+.tour__text ul { margin-top: var(--s-4); display: grid; gap: 8px; padding: 0; list-style: none; }
+.tour__text li { display: flex; gap: 10px; align-items: baseline; }
+.tour__text li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+.tour__frame { position: relative; aspect-ratio: 2560 / 1370; border-radius: 16px; overflow: hidden; cursor: zoom-in;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 40px 90px -40px rgb(0 0 0 / .9); background: #161616; }
+.tour__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top;
+  opacity: 0; transform: scale(1.03); transition: opacity .5s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.tour__frame img.is-on { opacity: 1; transform: none; }
+.tour__frame::after { content: "Нажмите, чтобы увеличить"; position: absolute; right: 14px; bottom: 14px; padding: 6px 12px; border-radius: 999px;
+  font-size: .8rem; background: rgb(0 0 0 / .6); color: #f2f2f2; opacity: 0; transform: translateY(6px); transition: .25s; }
+.tour__frame:hover::after, .tour__frame:focus-visible::after { opacity: 1; transform: none; }
+.tour__frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.tour__text > * { transition: opacity .35s ease, transform .35s ease; }
+.tour__text.is-swap > * { opacity: 0; transform: translateY(10px); }
+
+/* увеличение скриншота */
+.zoom { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1600px); max-height: 94vh; overflow: visible; }
+.zoom::backdrop { background: rgb(5 5 5 / .82); backdrop-filter: blur(6px); }
+.zoom[open] { animation: zoom-in .28s cubic-bezier(.2, .8, .2, 1); }
+.zoom img { display: block; max-width: min(96vw, 1600px); max-height: 86vh; width: auto; height: auto; border-radius: 12px; box-shadow: 0 30px 80px rgb(0 0 0 / .6); }
+.zoom__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; color: #f2f2f2; font-size: .9rem; }
+.zoom__bar button { font: inherit; color: #111; background: #f2f2f2; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.zoom__nav { display: flex; gap: 8px; }
+@keyframes zoom-in { from { opacity: 0; transform: scale(.96); } }
+img.shot[data-zoomable] { cursor: zoom-in; transition: transform .4s cubic-bezier(.2, .7, .2, 1), filter .3s; }
+img.shot[data-zoomable]:hover { transform: scale(1.015); filter: brightness(1.06); }
+
+/* блоки появляются при прокрутке (и на телефоне тоже) */
+.lv-js [data-rise] { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--rise-d, 0ms); }
+.lv-js [data-rise].is-up { opacity: 1; transform: none; }
+
+/* счётчики */
+.counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-7); }
+@media (min-width: 768px) { .counts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.count { padding: var(--s-5); border-radius: 16px; }
+.count b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.count span { color: var(--muted); }
+
+/* предпросмотр в меню «Возможности» */
+.menu-preview { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #161616; box-shadow: 0 0 0 1px rgb(255 255 255 / .08); }
+.menu-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; opacity: 0; transition: opacity .3s; }
+.menu-preview img.is-on { opacity: 1; }
+
+/* заголовок героя: мягкий перелив */
+.hero h1 { background: linear-gradient(100deg, var(--ink) 0 40%, #d9c2a9 50%, var(--ink) 60% 100%); background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: h1-sheen 7s ease-in-out 1.2s infinite; }
+@keyframes h1-sheen { 0%, 60% { background-position: 100% 0; } 100% { background-position: -150% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .announce, .hero h1 { animation: none; }
+  .lv-js [data-rise] { opacity: 1; transform: none; transition: none; }
+  .tour__frame img, .tour__text > * { transition: none; }
+}

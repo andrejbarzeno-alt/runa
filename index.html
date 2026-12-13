@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
 <link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="live.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -118,6 +119,7 @@
     <a class="skip-link" href="#top">К содержанию</a>
     <a class="nav__logo" href="#top">Runa</a>
     <nav class="nav__links" aria-label="Главное">
+      <div class="nav__item"><a class="nav__link" href="#tour">Обзор</a></div>
       <div class="nav__item"><a class="nav__link" href="#plan">Сборки</a></div>
       <div class="nav__item">
         <a class="nav__link" href="#features">Возможности <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -125,14 +127,23 @@
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Во время матча</p>
-              <a href="#features">Враги с экрана<span>Портреты верхней панели</span></a>
-              <a href="#features">Таймеры<span>Рошан, руны, лотосы</span></a>
+              <a href="#features" data-pv="enemies">Враги с экрана<span>Портреты верхней панели</span></a>
+              <a href="#features" data-pv="timers">Таймеры<span>Рошан, руны, лотосы</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Между матчами</p>
-              <a href="#plan">План сборки<span>Предметы по стадиям</span></a>
-              <a href="#between">Сборки D2PT<span>В магазине игры</span></a>
-              <a href="#between">Модели героев<span>Ваши файлы .vpk</span></a>
+              <a href="#plan" data-pv="items">План сборки<span>Предметы по стадиям</span></a>
+              <a href="#between" data-pv="builds">Сборки D2PT<span>В магазине игры</span></a>
+              <a href="#between" data-pv="mods">Модели героев<span>Ваши файлы .vpk</span></a>
+            </div>
+            <div class="menu-col span-5 start-8">
+              <div class="menu-preview" data-menu-preview aria-hidden="true">
+                <img class="is-on" data-pv="enemies" src="img/app-enemies-640.jpg" alt="" loading="lazy">
+                <img data-pv="timers" src="img/app-timers-640.jpg" alt="" loading="lazy">
+                <img data-pv="items" src="img/app-items-640.jpg" alt="" loading="lazy">
+                <img data-pv="builds" src="img/app-builds-640.jpg" alt="" loading="lazy">
+                <img data-pv="mods" src="img/app-mods-640.jpg" alt="" loading="lazy">
+              </div>
             </div>
           </div>
         </div>
@@ -149,6 +160,7 @@
     </button>
   </div>
 </header>
+<div class="announce" data-announce hidden role="status"><span></span><a href="#download" hidden>Подробнее</a></div>
 
 <main id="top">
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
@@ -166,6 +178,28 @@
         <img class="ly-piece shot" src="img/app-draft-1280.jpg" srcset="img/app-draft-640.jpg 640w, img/app-draft-1280.jpg 1280w, img/app-draft.jpg 2560w" sizes="(max-width: 639px) 100vw, 1000px" width="2560" height="1370" alt="Окно Runa на драфте: враги и союзники, лучшие пики против них с процентами" fetchpriority="high" data-source="client" data-subject="экран Runa">
       </div>
     </div></div>
+  </section>
+
+  <section class="section sec-auto" id="tour" aria-labelledby="tour-h">
+    <div class="wrap">
+      <div class="section-head" data-rise>
+        <h2 id="tour-h">Runa изнутри. <span class="muted">Нажимайте на вкладки и скриншоты.</span></h2>
+      </div>
+      <div class="tour" data-tour data-rise>
+        <div class="tour__tabs" role="group" aria-label="Экраны Runa"><button class="tour__tab" type="button" id="tt-draft" aria-controls="tour-panel" aria-pressed="true">Драфт<span class="tour__bar" aria-hidden="true"></span></button><button class="tour__tab" type="button" id="tt-items" aria-controls="tour-panel" aria-pressed="false">Предметы<span class="tour__bar" aria-hidden="true"></span></button><button class="tour__tab" type="button" id="tt-builds" aria-controls="tour-panel" aria-pressed="false">Сборки<span class="tour__bar" aria-hidden="true"></span></button><button class="tour__tab" type="button" id="tt-enemies" aria-controls="tour-panel" aria-pressed="false">Враги<span class="tour__bar" aria-hidden="true"></span></button><button class="tour__tab" type="button" id="tt-timers" aria-controls="tour-panel" aria-pressed="false">Таймеры<span class="tour__bar" aria-hidden="true"></span></button><button class="tour__tab" type="button" id="tt-mods" aria-controls="tour-panel" aria-pressed="false">Модели<span class="tour__bar" aria-hidden="true"></span></button><button class="tour__tab" type="button" id="tt-carnival" aria-controls="tour-panel" aria-pressed="false">Dark Carnival<span class="tour__bar" aria-hidden="true"></span></button></div>
+        <div class="tour__stage" id="tour-panel" aria-live="polite">
+          <div class="tour__text"></div>
+          <div class="tour__frame" tabindex="0" role="button" aria-label="Увеличить скриншот"><img src="img/app-draft-1280.jpg" srcset="img/app-draft-640.jpg 640w, img/app-draft-1280.jpg 1280w" sizes="(max-width: 1023px) 100vw, 860px" width="2560" height="1370" alt="Экран Runa: Пики против врагов" loading="lazy" class="is-on"><img src="img/app-items-1280.jpg" srcset="img/app-items-640.jpg 640w, img/app-items-1280.jpg 1280w" sizes="(max-width: 1023px) 100vw, 860px" width="2560" height="1370" alt="Экран Runa: Что собрать против них" loading="lazy"><img src="img/app-builds-1280.jpg" srcset="img/app-builds-640.jpg 640w, img/app-builds-1280.jpg 1280w" sizes="(max-width: 1023px) 100vw, 860px" width="2560" height="1370" alt="Экран Runa: Сборки в магазине игры" loading="lazy"><img src="img/app-enemies-1280.jpg" srcset="img/app-enemies-640.jpg 640w, img/app-enemies-1280.jpg 1280w" sizes="(max-width: 1023px) 100vw, 860px" width="2560" height="1370" alt="Экран Runa: Враги с верхней панели" loading="lazy"><img src="img/app-timers-1280.jpg" srcset="img/app-timers-640.jpg 640w, img/app-timers-1280.jpg 1280w" sizes="(max-width: 1023px) 100vw, 860px" width="2560" height="1370" alt="Экран Runa: Таймеры и голос" loading="lazy"><img src="img/app-mods-1280.jpg" srcset="img/app-mods-640.jpg 640w, img/app-mods-1280.jpg 1280w" sizes="(max-width: 1023px) 100vw, 860px" width="2560" height="1370" alt="Экран Runa: Модели и интерфейс" loading="lazy"><img src="img/app-carnival-1280.jpg" srcset="img/app-carnival-640.jpg 640w, img/app-carnival-1280.jpg 1280w" sizes="(max-width: 1023px) 100vw, 860px" width="2560" height="1370" alt="Экран Runa: Гайды на «Балаган безумия»" loading="lazy"></div>
+        </div>
+        <template data-slide="draft"><h3>Пики против врагов</h3><p>Как только враги известны, Runa предлагает трёх героев с лучшими матчапами по OpenDota.</p><ul><li>Учитывает вашу роль и пул героев</li><li>Шанс победы по драфту</li><li>Баны и пики союзников</li></ul></template><template data-slide="items"><h3>Что собрать против них</h3><p>Советник смотрит на врагов и их предметы и подсказывает, что купить, и когда хватит золота.</p><ul><li>Угрозы каждого врага</li><li>Подсказка поверх игры, когда хватает золота</li><li>Сборка по стадиям игры</li></ul></template><template data-slide="builds"><h3>Сборки в магазине игры</h3><p>Runa ставит сборки про-игроков прямо в магазин Dota, в раздел гайдов.</p><ul><li>Dota2ProTracker и про-матчи OpenDota</li><li>Одной кнопкой для всех героев</li><li>Ваши гайды не трогаются</li></ul></template><template data-slide="enemies"><h3>Враги с верхней панели</h3><p>Runa узнаёт героев по портретам вверху экрана примерно за 16 мс и сама подставляет врагов.</p><ul><li>Без чтения памяти игры</li><li>Только скриншот экрана</li><li>Работает и в спектаторе</li></ul></template><template data-slide="timers"><h3>Таймеры и голос</h3><p>Руны, святилища мудрости, лотосы, Рошан и Торментор — уведомление поверх игры и голосом заранее.</p><ul><li>По игровому времени из GSI</li><li>Смерть Рошана замечает сама</li><li>Стаки и пуллы по желанию</li></ul></template><template data-slide="mods"><h3>Модели и интерфейс</h3><p>Каталог из 1515 моделей, шрифтов и интерфейсов ставится одной кнопкой и так же снимается.</p><ul><li>Свои .vpk с превью</li><li>Шрифты прямо в папку игры</li><li>Вернуть всё как было — одна кнопка</li></ul></template><template data-slide="carnival"><h3>Гайды на «Балаган безумия»</h3><p>Тир-лист героев режима по забегам за три дня, предметы и примочки с лучшим винрейтом.</p><ul><li>Свежие забеги OpenDota</li><li>Значки сувениров и примочек</li><li>Отдельно для каждого героя</li></ul></template>
+      </div>
+      <div class="counts" data-rise-group>
+        <div class="count glass" data-rise><b data-count="1515">1515</b><span>моделей и модов в каталоге</span></div>
+        <div class="count glass" data-rise><b data-count="127">127</b><span>героев с подсказками на драфте</span></div>
+        <div class="count glass" data-rise><b data-count="16">16</b><span>модов для FPS</span></div>
+        <div class="count glass" data-rise><b data-count="0">0</b><span>рублей стоит Runa</span></div>
+      </div>
+    </div>
   </section>
 
   <section class="section sec-auto" id="plan" aria-labelledby="plan-h">
@@ -397,6 +431,7 @@
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
 <script type="module" src="download.js"></script>
+<script type="module" src="live.js"></script>
 <script src="glass.js" defer></script>
 </body>
 </html>
