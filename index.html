@@ -17,7 +17,7 @@
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..600&family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -30,8 +30,8 @@
   --p-accent: #a08672; --p-accent-ink: #111111; --p-action: #a08672; --p-action-ink: #111111;
   --p-inv-bg: #f2f2f2; --p-inv-surface: #e0e0e0; --p-inv-ink: #111111; --p-inv-muted: #5c5c5c;
   --p-inv-accent: #a08672; --p-inv-accent-ink: #111111; --p-inv-action: #a08672; --p-inv-action-ink: #111111;
-  --font-display: "Onest", system-ui, sans-serif;
-  --font-text: "Onest", system-ui, sans-serif;
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-text: "Manrope", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 400;
   --display-tracking: -0.035em;
@@ -47,6 +47,7 @@
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
 <!-- page CSS: only what sits inside a visual -->
 <style>
   /* the hero's window: Runa's real draft screen on the painted frame (still ground when WebGL is off) */
@@ -60,6 +61,45 @@
   @media (min-width: 640px) and (max-width: 1023px) { .close__word { font-size: 28vw; } }
   @media (max-width: 639px) { #how .frame--split { aspect-ratio: 3 / 2; } #how .t-lead { display: none; } #faq .faq__item:nth-child(n+5) { display: none; } }
   .close__word { line-height: 1.02; padding-top: .04em; }
+  /* the match-review fragment in #fresh: Runa's own screen as live HTML; the three score bars refill one after another */
+  .ma-panel { --p-h: clamp(330px, 22vw + 60px, 380px); --m-cycle: 3.6s; --m-still: 0.8; }
+  .ma-frag { position: absolute; left: 32px; top: 32px; width: 470px; padding: 14px 16px 16px; border-radius: 12px; background: #1c1d20; border: 1px solid rgb(255 255 255 / .12);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 24px 48px -24px rgb(0 0 0 / .7); font: 400 13px/1.4 var(--font-text); color: #f2f2f2; }
+  .ma-frag ul { list-style: none; margin: 0; padding: 0; }
+  .ma-frag .muted, .ma-frag small { color: #a9a9a9; }
+  .ma-frag__bar { display: flex; gap: 10px; align-items: baseline; font-size: 12px; }
+  .ma-frag__bar b { font-weight: 500; font-size: 13px; margin-right: auto; }
+  .ma-frag__loss { color: #ec8a84; }
+  .ma-frag__verdict { margin: 10px 0 6px; padding: 7px 10px; border-left: 2px solid #e0605a; border-radius: 6px; background: rgb(224 96 90 / .1); }
+  .ma-frag__rows li { display: grid; grid-template-columns: 1fr 96px 22px; gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid rgb(255 255 255 / .07); }
+  .ma-frag__rows b, .ma-frag__lane b { font-weight: 500; }
+  .ma-frag__rows small { display: block; font-size: 12px; }
+  .ma-frag__rows em { font-style: normal; font-weight: 500; text-align: right; }
+  .ma-frag__rows i, .ma-frag__lane i { position: relative; display: block; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .08); overflow: hidden; }
+  .ma-frag__rows i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); border-radius: 3px; background: #e0605a; }
+  .ma-frag__rows i.up::before { background: var(--accent); }
+  .ma-frag__rows li:nth-child(1) i::before { animation: ma-fill-1 var(--m-cycle) ease-in-out infinite; }
+  .ma-frag__rows li:nth-child(2) i::before { animation: ma-fill-2 var(--m-cycle) ease-in-out infinite; }
+  .ma-frag__rows li:nth-child(3) i::before { animation: ma-fill-3 var(--m-cycle) ease-in-out infinite; }
+  @keyframes ma-fill-1 { 0%, 2%, 22%, 100% { width: var(--v); opacity: 1; } 6% { width: 3%; opacity: .5; } }
+  @keyframes ma-fill-2 { 0%, 22%, 42%, 100% { width: var(--v); opacity: 1; } 26% { width: 3%; opacity: .5; } }
+  @keyframes ma-fill-3 { 0%, 42%, 62%, 100% { width: var(--v); opacity: 1; } 46% { width: 3%; opacity: .5; } }
+  .ma-frag__label { margin: 10px 0 4px; font-size: 12px; color: #a9a9a9; }
+  .ma-frag__lane li { display: grid; grid-template-columns: 1fr 56px 110px 48px; gap: 10px; align-items: center; padding: 3px 0; }
+  .ma-frag__lane i { background: none; height: 9px; }
+  .ma-frag__lane i::before, .ma-frag__lane i::after { content: ""; position: absolute; left: 0; height: 3px; border-radius: 2px; }
+  .ma-frag__lane i::before { top: 0; width: var(--a); background: rgb(242 242 242 / .75); }
+  .ma-frag__lane i::after { bottom: 0; width: var(--b); background: rgb(242 242 242 / .25); }
+  @media (max-width: 639px) { .ma-frag { left: 16px; right: 16px; width: auto; top: 20px; } .ma-frag__rows li { grid-template-columns: 1fr 56px 22px; gap: 8px; } .ma-frag__rows small { display: none; } .ma-frag__lane li { grid-template-columns: 1fr 52px 48px; } .ma-frag__lane i { display: none; } }
+  /* the sign-in and download box in #download */
+  .dl-head .mo-lt__type { font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 1; }
+  .dl-box.lg-pad { padding: var(--s-6) var(--s-6) var(--s-5); }
+  .dl-box .tabs { margin-bottom: var(--s-5); }
+  .dl-facts { margin-top: var(--s-8); }
+  .dl-box .form { grid-template-columns: 1fr; }
+  .dl-progress { height: 6px; border-radius: 3px; background: color-mix(in oklab, var(--ink) 12%, transparent); overflow: hidden; }
+  .dl-progress i { display: block; height: 100%; width: var(--p, 0%); background: var(--accent); transition: width .2s linear; }
+  .dl-progress[hidden] { display: none; }
   button.ui-pause.ui-pause:focus-visible, button.loop-pause:focus-visible { outline: 2px solid #111; outline-offset: 0; box-shadow: 0 0 0 4px #f2f2f2; }
 </style>
 </head>
@@ -68,9 +108,11 @@
 <!-- type: software (a desktop app for Dota 2 players)
      deal: hero centred, nav nav-centre, close close-word, footer footer-dark, rhythm space, buttons arrow, mark wordmark,
      palette lunar-grey-bronze (a near-black ground and the bronze of a match's gold counter: the colours of the game's own HUD),
-     type onest (dealt familjen, instrument and urbanist have no Cyrillic; Onest is the first software pairing that does),
+     type: Geologica (заголовки) + Manrope (текст) по выбору пользователя 13.12.2026,
      ground sage, effect gradient-mesh in the hero window; every other picture is a real screenshot of the launcher (img/, made by scripts/site-shots.cjs)
-     moments: word-highlight in #principle -->
+     moments: word-highlight in #principle, liquid-type on the headline of #download (dealt 13.12.2026)
+     loops: the score bars of the match-review fragment in #fresh ([data-m-loop]); the diagram in #how pulses
+     download: only after sign-in (Supabase auth, installer in a private bucket, download.js + auth-config.js) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">К содержанию</a>
@@ -99,7 +141,7 @@
       <div class="nav__item"><a class="nav__link" href="#faq">Вопросы</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="https://github.com/andrejbarzeno-alt/runa/releases/latest/download/Runa.Setup.0.8.1.exe">Скачать для Windows</a>
+      <a class="btn btn--primary" href="#download">Скачать для Windows</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Меню">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -111,12 +153,12 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="#features"><span>0.8.1</span><span class="muted">Dark Carnival и профиль</span></a>
+        <a class="pill" href="#fresh"><span>0.9.1</span><span class="muted">Разбор матча и шрифты</span></a>
         <h1 id="hero-h">Помощник для игроков Dota 2</h1>
         <p class="hero__lead">Runa подсказывает пики на драфте, ставит сборку под вашего героя в магазин игры и ведёт таймеры матча. Бесплатно, для Windows 10 и 11.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="https://github.com/andrejbarzeno-alt/runa/releases/latest/download/Runa.Setup.0.8.1.exe">Скачать для Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="https://github.com/andrejbarzeno-alt/runa/releases">Смотреть версии на GitHub</a>
+          <a class="btn btn--primary" href="#download">Скачать для Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#fresh">Посмотреть новое в 0.9</a>
         </div>
       </div>
       <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="7">
@@ -179,6 +221,42 @@
     </div>
   </section>
 
+  <section class="section sec-auto" id="fresh" aria-labelledby="fresh-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="fresh-h">Новое в Runa 0.9. <span class="muted">Разбор матча и гайды Dark Carnival.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-6 m-nolift glass">
+          <h3>Разбирает ваш матч по позициям</h3>
+          <p>Runa оценивает каждого из десяти игроков против того, что обычно делает его позиция, и называет, кто сильнее всех повлиял на исход.</p>
+          <div class="panel ma-panel" data-m-loop>
+            <div class="ma-frag ui ui-review" role="img" aria-label="Разбор матча в Runa: оценки Nature's Prophet 89, Dark Willow 31 и Jakiro 22, золото и урон против Luna">
+              <div class="ma-frag__bar"><b>Разбор матча</b><span class="ma-frag__loss">Поражение</span><span class="muted">41:12</span></div>
+              <p class="ma-frag__verdict">Ваша оценка 89 из 100, первое место в команде.</p>
+              <ul class="ma-frag__rows">
+                <li><span><b>Nature's Prophet</b> · поз. 1<small>линия +948 золота к 10-й минуте</small></span><i class="up" style="--v: 89%"></i><em>89</em></li>
+                <li><span><b>Dark Willow</b> · поз. 4<small>8 вардов за 44 минуты</small></span><i style="--v: 31%"></i><em>31</em></li>
+                <li><span><b>Jakiro</b> · поз. 5<small>16 смертей, участие 24%</small></span><i style="--v: 22%"></i><em>22</em></li>
+              </ul>
+              <p class="ma-frag__label">Против Luna на позиции</p>
+              <ul class="ma-frag__lane">
+                <li><span>Золото в минуту</span><b>943</b><i style="--a: 100%; --b: 97%"></i><span class="muted">920</span></li>
+                <li><span>Урон по героям</span><b>48 661</b><i style="--a: 100%; --b: 62%"></i><span class="muted">29 994</span></li>
+                <li><span>Опыт в минуту</span><b>1 007</b><i style="--a: 80%; --b: 100%"></i><span class="muted">1 253</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row span-6 m-nolift glass">
+          <h3>Гайды на «Балаган безумия»</h3>
+          <p>Тир-лист героев по забегам за три дня, предметы с пиком и винрейтом, примочки и сувениры со значками прямо из файлов игры.</p>
+          <div class="shotwrap"><img class="shot" src="img/app-carnival-1280.jpg" srcset="img/app-carnival-640.jpg 640w, img/app-carnival-1280.jpg 1280w, img/app-carnival.jpg 2558w" sizes="(max-width: 1023px) 100vw, 640px" width="2558" height="1600" alt="Вкладка Dark Carnival в Runa: тир-лист героев и предметы Legion Commander с пиком и винрейтом" loading="lazy" data-source="client" data-subject="экран Runa"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section statement" id="principle" data-moment="word-highlight" aria-label="Как Runa видит игру">
     <div class="wrap">
       <p class="t-label">Как Runa видит игру</p>
@@ -198,6 +276,7 @@
           <div class="faq__item"><h3>Почему не узнаётся герой в панели?</h3><p>Обычно мешает образ вроде арканы. Укажите героя один раз, дальше Runa узнаёт его сама.</p></div>
           <div class="faq__item"><h3>Где появятся сборки D2PT?</h3><p>В магазине, в стандартных предметах героя, после перезапуска Dota. Искать в «Всех сборках» не нужно.</p></div>
           <div class="faq__item"><h3>Нужно ли что-то настраивать в Dota?</h3><p>Нет. Runa сама кладёт файл интеграции GSI в папку игры и добавляет параметр запуска в Steam.</p></div>
+          <div class="faq__item"><h3>Зачем нужен аккаунт?</h3><p>Чтобы скачать установщик. Нужны только почта и пароль: писем с рекламой не будет.</p></div>
           <div class="faq__item"><h3>Windows предупреждает об установщике</h3><p>Установщик пока не подписан. Нажмите «Подробнее», затем «Выполнить в любом случае».</p></div>
         </div>
       </div>
@@ -217,8 +296,67 @@
           <a class="link" href="#faq">Прочитать вопросы</a>
         </div>
         <div class="frame frame--split span-6 start-7" data-visual data-reveal>
-          <div class="panel panel--flush" data-dg-still><div class="dg" data-diagram><script type="application/json">{"layout":"bowtie","motion":{"pulse":"none"},"alt":"Данные игры, статистика OpenDota и сборки Dota2ProTracker сходятся в Runa и расходятся на драфт, сборки, таймеры и модели.","sources":[{"label":"Dota 2","icon":"steam","sub":"Game State Integration"},{"label":"OpenDota","icon":"ui:chart-no-axes-column-increasing","sub":"Матчапы"},{"label":"D2PT","icon":"ui:trending-up","sub":"Сборки 7000+"}],"core":{"label":"Runa","icon":"ui:zap"},"targets":[{"label":"Драфт","icon":"ui:users","sub":"Пики и баны"},{"label":"Сборки","icon":"ui:shopping-bag","sub":"Магазин игры"},{"label":"Таймеры","icon":"ui:clock","sub":"Рошан и руны"},{"label":"Модели","icon":"ui:box","sub":"Ваши .vpk"}]}</script></div></div>
+          <div class="panel panel--flush"><div class="dg" data-diagram><script type="application/json">{"layout":"bowtie","alt":"Данные игры, статистика OpenDota и сборки Dota2ProTracker сходятся в Runa и расходятся на драфт, сборки, таймеры и модели.","sources":[{"label":"Dota 2","icon":"steam","sub":"Game State Integration"},{"label":"OpenDota","icon":"ui:chart-no-axes-column-increasing","sub":"Матчапы"},{"label":"D2PT","icon":"ui:trending-up","sub":"Сборки 7000+"}],"core":{"label":"Runa","icon":"ui:zap"},"targets":[{"label":"Драфт","icon":"ui:users","sub":"Пики и баны"},{"label":"Сборки","icon":"ui:shopping-bag","sub":"Магазин игры"},{"label":"Таймеры","icon":"ui:clock","sub":"Рошан и руны"},{"label":"Модели","icon":"ui:box","sub":"Ваши .vpk"}]}</script></div></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download" aria-labelledby="download-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <div data-moment="liquid-type" class="dl-head"><h2 class="mo-lt__type" id="download-h">Войдите и скачайте Runa</h2></div>
+          <p class="t-lead">Аккаунт бесплатный. После входа установщик для Windows 10 и 11 скачивается одним файлом, 152 МБ.</p>
+        </div>
+        <div class="span-6 start-7 glass lg-pad dl-box" data-auth>
+          <div data-auth-out>
+            <div class="tabs" role="tablist" aria-label="Аккаунт Runa">
+              <button class="tab" type="button" role="tab" id="tab-signup" aria-controls="panel-signup" aria-selected="true">Регистрация</button>
+              <button class="tab" type="button" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="false">Вход</button>
+            </div>
+            <div role="tabpanel" id="panel-signup" aria-labelledby="tab-signup">
+              <form class="form dl-form" data-auth-mode="signup" action="https://lnafrvdrgzosjuovwlam.supabase.co/auth/v1/token" method="post" data-fix="Исправьте поля: {n}." novalidate>
+                <div class="field field--full"><label for="su-email">Почта</label>
+                  <input id="su-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="su-email-err">
+                  <p class="field__error" id="su-email-err" hidden>Напишите почту с @, например name@mail.ru.</p></div>
+                <div class="field field--full"><label for="su-pass">Пароль</label>
+                  <input id="su-pass" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="su-pass-err">
+                  <p class="field__error" id="su-pass-err" hidden>Придумайте пароль от 8 символов.</p></div>
+                <div class="btn-row"><button class="btn btn--primary" type="submit">Создать аккаунт и скачать</button></div>
+                <p class="form__status" role="status" data-form-status></p>
+                <p class="t-small muted">Скачивание начнётся сразу после регистрации.</p>
+              </form>
+            </div>
+            <div role="tabpanel" id="panel-login" aria-labelledby="tab-login" hidden>
+              <form class="form dl-form" data-auth-mode="login" action="https://lnafrvdrgzosjuovwlam.supabase.co/auth/v1/token" method="post" data-fix="Исправьте поля: {n}." novalidate>
+                <div class="field field--full"><label for="li-email">Почта</label>
+                  <input id="li-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="li-email-err">
+                  <p class="field__error" id="li-email-err" hidden>Напишите почту с @, например name@mail.ru.</p></div>
+                <div class="field field--full"><label for="li-pass">Пароль</label>
+                  <input id="li-pass" name="password" type="password" autocomplete="current-password" required aria-describedby="li-pass-err">
+                  <p class="field__error" id="li-pass-err" hidden>Введите пароль от аккаунта.</p></div>
+                <div class="btn-row"><button class="btn btn--primary" type="submit">Войти и скачать</button></div>
+                <p class="form__status" role="status" data-form-status></p>
+                <p class="t-small muted">Скачивание начнётся сразу после входа.</p>
+              </form>
+            </div>
+          </div>
+          <div class="dl-in stack-4" data-auth-in hidden>
+            <p class="t-small muted">Вы вошли как <b data-auth-user></b></p>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="button" data-download>Скачать Runa 0.9.1</button>
+              <button class="btn btn--secondary" type="button" data-logout>Выйти из аккаунта</button>
+            </div>
+            <div class="dl-progress" data-progress hidden><i></i></div>
+            <p class="form__status" role="status" data-download-status></p>
+          </div>
+        </div>
+      </div>
+      <div class="grid dl-facts">
+        <article class="card span-4 m-nolift glass"><h3>Почта и пароль</h3><p>Больше для аккаунта ничего не нужно: ни телефона, ни Steam.</p></article>
+        <article class="card span-4 m-nolift glass"><h3>Новые версии здесь же</h3><p>Войдите тем же аккаунтом, и кнопка скачает последнюю версию.</p></article>
+        <article class="card span-4 m-nolift glass"><h3>Установка за минуту</h3><p>Права администратора не нужны: Runa ставится в вашу папку пользователя.</p></article>
       </div>
     </div>
   </section>
@@ -229,8 +367,8 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Runa для Windows 10 и 11</h2><p class="t-lead">Бесплатно, 151 МБ, ставится за минуту.</p></div>
-        <a class="btn btn--primary" href="https://github.com/andrejbarzeno-alt/runa/releases/latest/download/Runa.Setup.0.8.1.exe">Скачать для Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">Runa для Windows 10 и 11</h2><p class="t-lead">Бесплатно, 152 МБ, ставится за минуту.</p></div>
+        <a class="btn btn--primary" href="#download">Скачать для Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">Runa</p>
     </div>
@@ -240,10 +378,10 @@
           <a class="nav__logo" href="#top">Runa</a>
           <p class="footer__lede">Помощник для Dota 2: драфт, сборки, таймеры и модели героев.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Скачать</h3><ul><li><a href="https://github.com/andrejbarzeno-alt/runa/releases/latest/download/Runa.Setup.0.8.1.exe">Windows 10 и 11</a></li><li><a href="#faq">Установка</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Скачать</h3><ul><li><a href="#download">Windows 10 и 11</a></li><li><a href="#faq">Установка</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Программа</h3><ul><li><a href="#plan">Сборки</a></li><li><a href="#features">Возможности</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Помощь</h3><ul><li><a href="#how">Данные</a></li><li><a href="#faq">Вопросы</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>GitHub</h3><ul><li><a href="https://github.com/andrejbarzeno-alt/runa/releases">Все версии</a></li><li><a href="https://github.com/andrejbarzeno-alt/runa/issues">Вопросы и ошибки</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>GitHub</h3><ul><li><a href="#fresh">Новое в 0.9</a></li><li><a href="https://github.com/andrejbarzeno-alt/runa/issues">Вопросы и ошибки</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Runa. Неофициальное приложение: Dota 2 и Steam — товарные знаки Valve Corporation.</span>
@@ -257,6 +395,7 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="download.js"></script>
 <script src="glass.js" defer></script>
 </body>
 </html>
